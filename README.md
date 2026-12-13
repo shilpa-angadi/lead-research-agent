@@ -1,8 +1,27 @@
 # lead-research-agent
 
+[![CI](https://github.com/shilpa-angadi/lead-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/lead-research-agent/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** extractor that reads a company's about-page and pulls a structured **profile** — name,
 industry, HQ, founded year, employee count, and CEO. No model, no API — regex over the page text —
 measured by **per-field accuracy** on labelled fixtures, with the misses written down.
+
+## Demo
+
+<img src="assets/demo.svg" alt="lead-research-agent demo" width="720">
+
+```console
+$ uv run leadresearch profile --company 0
+      name: Acme Robotics
+  industry: robotics
+        hq: Boston
+   founded: 2012
+ employees: 340
+       ceo: Dana Reeves
+```
+
+A company profile extracted from an about-page fixture; absent fields return None, never a guess.
+
 
 ## What it pulls
 
